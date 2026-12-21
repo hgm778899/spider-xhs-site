@@ -68,6 +68,50 @@
     });
   }
 
+  // Copy WeChat ID
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error("copy failed"));
+      } catch (error) {
+        document.body.removeChild(area);
+        reject(error);
+      }
+    });
+  }
+
+  var copyBtn = document.getElementById("copy-wechat");
+  if (copyBtn) {
+    var copyLabel = copyBtn.querySelector("[data-copy-label]");
+    var copyTimer;
+    copyBtn.addEventListener("click", function () {
+      copyText(copyBtn.getAttribute("data-copy") || "").then(function () {
+        copyBtn.classList.add("copied");
+        if (copyLabel) copyLabel.textContent = "已复制 ✓";
+        window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(function () {
+          copyBtn.classList.remove("copied");
+          if (copyLabel) copyLabel.textContent = "复制微信号";
+        }, 2200);
+      }).catch(function () {
+        if (copyLabel) copyLabel.textContent = "请手动复制";
+      });
+    });
+  }
+
   // Lightbox
   var lightbox = document.getElementById("lightbox");
   var lightboxImg = document.getElementById("lightbox-img");

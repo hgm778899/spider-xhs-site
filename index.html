@@ -177,6 +177,14 @@
           "@type": "Answer",
           "text": "v21.0 起闭环会自我强化：系统只从已归因的历史事实（真实带来的线索、成交、营收）里学习，判断哪些词有效、哪些执行过却没有效果，并把结果用于机会矩阵排序调整与工作流的优先选题词。原始口径分不会被改写，只额外给出可回退的调整分与说明；样本量不足时不下任何结论。此外，执行后超过三天仍没有效果的结论会被单独提醒，而不是埋在历史里。"
         }
+      },
+      {
+        "@type": "Question",
+        "name": "自动学习和人工指定冲突时听谁的？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "听人工的。v22.0 起支持人工策略覆写（必须推 / 必须停 / 只观察），需审批通过才生效，且优先级高于自动学习结果——自动化不越权改人定的策略。另外可以同时维护多套策略变体并跑，系统按已归因的线索与营收比较后给出「建议切换到哪一套」，但只建议、不自动切换。数据也支持整包导出成带清单与校验和的归档包，便于搬到另一台部署。"
+        }
       }
     ]
   }
@@ -220,7 +228,7 @@
         <div class="hero-copy">
           <div class="eyebrow eyebrow-light">
             <span class="pulse-dot"></span>
-            SPIDER_XHS · v21.0
+            SPIDER_XHS · v22.0
           </div>
           <h1>把小红书运营，<br><span class="accent">做成一条流水线</span></h1>
           <p class="hero-lead">
@@ -449,6 +457,15 @@
             <p>闭环最后一步是「反馈回决策」：系统从已归因的历史事实里学出哪些词真的带来线索与营收，机会矩阵按效果调整排序，工作流优先从有效词选题；执行后迟迟没有效果的结论会被单独提醒，而不是躺在历史里。</p>
             <ul class="tags"><li>策略学习</li><li>矩阵加权</li><li>偏好选题</li><li>待跟进提醒</li></ul>
           </article>
+
+          <article class="feature-card feature-card-hot" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <h3>策略你说了算</h3>
+            <p>自动学习不越权：有些词必须推、有些必须停，由人工指定并走审批，优先级高于自动结论；多套策略可以并跑比较，系统按真实线索与营收给出「建议切换到哪一套」，但换不换由你决定。数据也能整包搬到另一台机器。</p>
+            <ul class="tags"><li>人工覆写</li><li>审批生效</li><li>多策略并跑</li><li>可迁移归档</li></ul>
+          </article>
         </div>
       </div>
     </section>
@@ -585,6 +602,12 @@
             </button>
             <figcaption><strong>闭环自强化 <em class="shot-tag">v21.0</em></strong><span>学有效词 · 矩阵加权 · 偏好选题 · 待跟进提醒</span></figcaption>
           </figure>
+          <figure class="shot shot-new" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/strategy-ops.png" data-caption="策略运营：人工覆写（必推 / 必停，审批后生效）与多策略变体并跑比较">
+              <img loading="lazy" src="assets/images/strategy-ops.png" alt="策略运营界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>策略你说了算 <em class="shot-tag">v22.0</em></strong><span>人工覆写 · 审批生效 · 多策略并跑 · 迁移归档</span></figcaption>
+          </figure>
         </div>
 
         <div class="mobile-promo" data-reveal>
@@ -610,7 +633,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">CHANGELOG</div>
-          <h2>从 v7 到 v21，十五组能力逐步补齐</h2>
+          <h2>从 v7 到 v22，十六组能力逐步补齐</h2>
           <p>每一组能力都对应真实的运营问题，口径沉淀在项目文档中，并有回归测试守着边界。</p>
         </div>
 
@@ -685,10 +708,15 @@
             <h3>结论驱动的执行闭环</h3>
             <p>结论一键执行（生成内容计划 / 写选题库 / 重试失败）· 执行台账留痕 · 效果回填与闭环复盘</p>
           </article>
-          <article class="version-card version-card-hot" data-reveal>
+          <article class="version-card" data-reveal>
             <span class="version">v21.0</span>
             <h3>闭环自强化</h3>
             <p>从历史归因学习策略（有效词 / 无效词）· 机会矩阵按效果调整 · 工作流优先有效词选题 · 执行未验证的待跟进提醒</p>
+          </article>
+          <article class="version-card version-card-hot" data-reveal>
+            <span class="version">v22.0</span>
+            <h3>策略可运营化 + 数据可迁移</h3>
+            <p>人工覆写（必推 / 必停，审批后生效）· 多策略变体并跑与效果比较建议 · 可迁移归档（清单 + 校验和）</p>
           </article>
         </div>
       </div>
@@ -1060,6 +1088,15 @@
             </summary>
             <div class="faq-a">
               <p>v21.0 起闭环会自我强化：系统只从已归因的历史事实（真实带来的线索、成交、营收）里学习，判断哪些词有效、哪些执行过却没有效果，并把结果用于机会矩阵排序调整与工作流的优先选题词。原始口径分不会被改写，只额外给出可回退的调整分与说明；样本量不足时不下任何结论。此外，执行后超过三天仍没有效果的结论会被单独提醒，而不是埋在历史里。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>自动学习和人工指定冲突时听谁的？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>听人工的。v22.0 起支持人工策略覆写（必须推 / 必须停 / 只观察），需审批通过才生效，且优先级高于自动学习结果——自动化不越权改人定的策略。另外可以同时维护多套策略变体并跑，系统按已归因的线索与营收比较后给出「建议切换到哪一套」，但只建议、不自动切换。数据也支持整包导出成带清单与校验和的归档包，便于搬到另一台部署。</p>
             </div>
           </details>
         </div>

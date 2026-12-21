@@ -169,6 +169,14 @@
           "@type": "Answer",
           "text": "v20.0 起结论可以直接执行：需要自动化的（生成关键词内容计划、写入选题库、重试失败的发布、跑一次工作流）一键完成，需要人判断的只跳转对应页面、不做假自动化。每一次执行都记入台账，之后用归因数据回填「这条结论后来带来了多少线索、成交与名次变化」，并给出执行 → 效果的闭环复盘。"
         }
+      },
+      {
+        "@type": "Question",
+        "name": "系统会自己改我的策略吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "v21.0 起闭环会自我强化：系统只从已归因的历史事实（真实带来的线索、成交、营收）里学习，判断哪些词有效、哪些执行过却没有效果，并把结果用于机会矩阵排序调整与工作流的优先选题词。原始口径分不会被改写，只额外给出可回退的调整分与说明；样本量不足时不下任何结论。此外，执行后超过三天仍没有效果的结论会被单独提醒，而不是埋在历史里。"
+        }
       }
     ]
   }
@@ -212,7 +220,7 @@
         <div class="hero-copy">
           <div class="eyebrow eyebrow-light">
             <span class="pulse-dot"></span>
-            SPIDER_XHS · v20.0
+            SPIDER_XHS · v21.0
           </div>
           <h1>把小红书运营，<br><span class="accent">做成一条流水线</span></h1>
           <p class="hero-lead">
@@ -432,6 +440,15 @@
             <p>结论不再只是提醒：能自动化的直接执行——生成内容计划、写入选题库、重试失败的发布；每一次执行都进台账，之后再用归因数据回填「这条结论后来到底带来了多少线索和营收」，形成闭环。</p>
             <ul class="tags"><li>一键执行</li><li>执行台账</li><li>效果回填</li><li>闭环复盘</li></ul>
           </article>
+
+          <article class="feature-card feature-card-hot" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/><path d="m14.5 9.5 3-3M17 6.5h-2.5M17 6.5v2.5"/></svg>
+            </div>
+            <h3>越用越准</h3>
+            <p>闭环最后一步是「反馈回决策」：系统从已归因的历史事实里学出哪些词真的带来线索与营收，机会矩阵按效果调整排序，工作流优先从有效词选题；执行后迟迟没有效果的结论会被单独提醒，而不是躺在历史里。</p>
+            <ul class="tags"><li>策略学习</li><li>矩阵加权</li><li>偏好选题</li><li>待跟进提醒</li></ul>
+          </article>
         </div>
       </div>
     </section>
@@ -562,6 +579,12 @@
             </button>
             <figcaption><strong>结论即执行 <em class="shot-tag">v20.0</em></strong><span>一键执行 · 台账留痕 · 效果回填 · 闭环复盘</span></figcaption>
           </figure>
+          <figure class="shot shot-new" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/strategy-panel.png" data-caption="闭环自强化：从历史归因学出有效词与无效词，用于机会矩阵排序与工作流选题，并提醒待跟进">
+              <img loading="lazy" src="assets/images/strategy-panel.png" alt="策略自强化与待跟进提醒界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>闭环自强化 <em class="shot-tag">v21.0</em></strong><span>学有效词 · 矩阵加权 · 偏好选题 · 待跟进提醒</span></figcaption>
+          </figure>
         </div>
 
         <div class="mobile-promo" data-reveal>
@@ -587,7 +610,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">CHANGELOG</div>
-          <h2>从 v7 到 v20，十四组能力逐步补齐</h2>
+          <h2>从 v7 到 v21，十五组能力逐步补齐</h2>
           <p>每一组能力都对应真实的运营问题，口径沉淀在项目文档中，并有回归测试守着边界。</p>
         </div>
 
@@ -657,10 +680,15 @@
             <h3>决策看板与效果对比</h3>
             <p>带证据的结论层：该做什么 / 哪里漏水 / 什么在见效 · 账号·关键词·平台·主题四维效果矩阵与环比 · 周期报告导出</p>
           </article>
-          <article class="version-card version-card-hot" data-reveal>
+          <article class="version-card" data-reveal>
             <span class="version">v20.0</span>
             <h3>结论驱动的执行闭环</h3>
             <p>结论一键执行（生成内容计划 / 写选题库 / 重试失败）· 执行台账留痕 · 效果回填与闭环复盘</p>
+          </article>
+          <article class="version-card version-card-hot" data-reveal>
+            <span class="version">v21.0</span>
+            <h3>闭环自强化</h3>
+            <p>从历史归因学习策略（有效词 / 无效词）· 机会矩阵按效果调整 · 工作流优先有效词选题 · 执行未验证的待跟进提醒</p>
           </article>
         </div>
       </div>
@@ -1023,6 +1051,15 @@
             </summary>
             <div class="faq-a">
               <p>v20.0 起结论可以直接执行：需要自动化的（生成关键词内容计划、写入选题库、重试失败的发布、跑一次工作流）一键完成，需要人判断的只跳转对应页面、不做假自动化。每一次执行都记入台账，之后用归因数据回填「这条结论后来带来了多少线索、成交与名次变化」，并给出执行 → 效果的闭环复盘。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>系统会自己改我的策略吗？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>v21.0 起闭环会自我强化：系统只从已归因的历史事实（真实带来的线索、成交、营收）里学习，判断哪些词有效、哪些执行过却没有效果，并把结果用于机会矩阵排序调整与工作流的优先选题词。原始口径分不会被改写，只额外给出可回退的调整分与说明；样本量不足时不下任何结论。此外，执行后超过三天仍没有效果的结论会被单独提醒，而不是埋在历史里。</p>
             </div>
           </details>
         </div>

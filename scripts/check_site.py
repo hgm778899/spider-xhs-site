@@ -41,6 +41,7 @@ REQUIRED_ASSETS = [
     "assets/images/cross-publish.png",
     "assets/images/mobile-check.png",
     "assets/images/decision-closure.png",
+    "assets/images/strategy-panel.png",
     "assets/images/demo-poster.webp",
     "assets/videos/demo.mp4",
 ]

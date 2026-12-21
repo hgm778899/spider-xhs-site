@@ -185,6 +185,14 @@
           "@type": "Answer",
           "text": "听人工的。v22.0 起支持人工策略覆写（必须推 / 必须停 / 只观察），需审批通过才生效，且优先级高于自动学习结果——自动化不越权改人定的策略。另外可以同时维护多套策略变体并跑，系统按已归因的线索与营收比较后给出「建议切换到哪一套」，但只建议、不自动切换。数据也支持整包导出成带清单与校验和的归档包，便于搬到另一台部署。"
         }
+      },
+      {
+        "@type": "Question",
+        "name": "一套部署能同时服务多个品牌或客户吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以。v23.0 起支持工作空间：每个品牌 / 客户 / 业务线一个空间，关键词组、工作流、发布队列与选题库按空间隔离，成员按 owner / admin / operator / viewer 授权，空间还能设账号数配额。同时策略的每一次变更（学习、覆写审批、变体调整）都留审计记录并支持一键回滚，改了什么、谁改的、回到哪一版都查得到。"
+        }
       }
     ]
   }
@@ -228,7 +236,7 @@
         <div class="hero-copy">
           <div class="eyebrow eyebrow-light">
             <span class="pulse-dot"></span>
-            SPIDER_XHS · v22.0
+            SPIDER_XHS · v23.0
           </div>
           <h1>把小红书运营，<br><span class="accent">做成一条流水线</span></h1>
           <p class="hero-lead">
@@ -466,6 +474,15 @@
             <p>自动学习不越权：有些词必须推、有些必须停，由人工指定并走审批，优先级高于自动结论；多套策略可以并跑比较，系统按真实线索与营收给出「建议切换到哪一套」，但换不换由你决定。数据也能整包搬到另一台机器。</p>
             <ul class="tags"><li>人工覆写</li><li>审批生效</li><li>多策略并跑</li><li>可迁移归档</li></ul>
           </article>
+
+          <article class="feature-card feature-card-hot" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 13h8M8 17h5"/></svg>
+            </div>
+            <h3>改了什么，说得清</h3>
+            <p>策略的每一次变更都留痕并可一键回滚，回滚本身也是一条记录；同一套部署可以按品牌 / 客户开多个工作空间，关键词、工作流、发布队列、选题库各自独立，成员按角色授权。</p>
+            <ul class="tags"><li>变更留痕</li><li>一键回滚</li><li>多空间隔离</li><li>角色与配额</li></ul>
+          </article>
         </div>
       </div>
     </section>
@@ -608,6 +625,12 @@
             </button>
             <figcaption><strong>策略你说了算 <em class="shot-tag">v22.0</em></strong><span>人工覆写 · 审批生效 · 多策略并跑 · 迁移归档</span></figcaption>
           </figure>
+          <figure class="shot shot-new" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/change-audit.png" data-caption="变更审计与回滚：策略变更全量留痕，支持一键回滚，顶部可切换工作空间">
+              <img loading="lazy" src="assets/images/change-audit.png" alt="变更审计与工作空间切换界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>改了什么，说得清 <em class="shot-tag">v23.0</em></strong><span>变更留痕 · 一键回滚 · 多空间隔离 · 角色配额</span></figcaption>
+          </figure>
         </div>
 
         <div class="mobile-promo" data-reveal>
@@ -633,7 +656,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">CHANGELOG</div>
-          <h2>从 v7 到 v22，十六组能力逐步补齐</h2>
+          <h2>从 v7 到 v23，十七组能力逐步补齐</h2>
           <p>每一组能力都对应真实的运营问题，口径沉淀在项目文档中，并有回归测试守着边界。</p>
         </div>
 
@@ -713,10 +736,15 @@
             <h3>闭环自强化</h3>
             <p>从历史归因学习策略（有效词 / 无效词）· 机会矩阵按效果调整 · 工作流优先有效词选题 · 执行未验证的待跟进提醒</p>
           </article>
-          <article class="version-card version-card-hot" data-reveal>
+          <article class="version-card" data-reveal>
             <span class="version">v22.0</span>
             <h3>策略可运营化 + 数据可迁移</h3>
             <p>人工覆写（必推 / 必停，审批后生效）· 多策略变体并跑与效果比较建议 · 可迁移归档（清单 + 校验和）</p>
+          </article>
+          <article class="version-card version-card-hot" data-reveal>
+            <span class="version">v23.0</span>
+            <h3>变更审计 + 多空间治理</h3>
+            <p>策略变更全量留痕与一键回滚 · 工作空间隔离多品牌运营配置 · 成员角色与配额</p>
           </article>
         </div>
       </div>
@@ -1097,6 +1125,15 @@
             </summary>
             <div class="faq-a">
               <p>听人工的。v22.0 起支持人工策略覆写（必须推 / 必须停 / 只观察），需审批通过才生效，且优先级高于自动学习结果——自动化不越权改人定的策略。另外可以同时维护多套策略变体并跑，系统按已归因的线索与营收比较后给出「建议切换到哪一套」，但只建议、不自动切换。数据也支持整包导出成带清单与校验和的归档包，便于搬到另一台部署。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>一套部署能同时服务多个品牌或客户吗？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>可以。v23.0 起支持工作空间：每个品牌 / 客户 / 业务线一个空间，关键词组、工作流、发布队列与选题库按空间隔离，成员按 owner / admin / operator / viewer 授权，空间还能设账号数配额。同时策略的每一次变更（学习、覆写审批、变体调整）都留审计记录并支持一键回滚，改了什么、谁改的、回到哪一版都查得到。</p>
             </div>
           </details>
         </div>

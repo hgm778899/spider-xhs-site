@@ -201,6 +201,14 @@
           "@type": "Answer",
           "text": "v24.0 起隔离深入到账号与数据层：账号矩阵、监控目标、采集笔记、草稿与客资都按工作空间划分，切换空间即切换可见的数据范围；历史数据在没有归属标记时按你的默认空间处理，不会丢也不会跑到别的空间。API Key 也可以绑定生效空间，与功能权限同时生效，避免一把钥匙碰到所有品牌的数据。"
         }
+      },
+      {
+        "@type": "Question",
+        "name": "多个品牌一起跑，怎么知道该往哪边加投入？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "v25.0 起有空间经营看板：把每个空间的产能（笔记、发布）、效果（互动、线索、成交、营收）与效率（每篇线索、每篇营收）并排对比，给出排名、环比与可执行结论——内容够但没线索说明要修转化，有线索没成交说明要修跟进，效率高但产能低才值得加投。决策结论也会按当前空间重算，不会把别的品牌的词混进建议里。"
+        }
       }
     ]
   }
@@ -244,7 +252,7 @@
         <div class="hero-copy">
           <div class="eyebrow eyebrow-light">
             <span class="pulse-dot"></span>
-            SPIDER_XHS · v24.0
+            SPIDER_XHS · v25.0
           </div>
           <h1>把小红书运营，<br><span class="accent">做成一条流水线</span></h1>
           <p class="hero-lead">
@@ -500,6 +508,15 @@
             <p>空间隔离从配置层深入到**账号与采集数据**：账号矩阵、笔记、草稿、客资、监控目标各自独立；API Key 可绑定生效空间，功能权限与空间权限同时生效；还可接入企业身份（OIDC）登录——未配置时密码登录照常可用。</p>
             <ul class="tags"><li>账号隔离</li><li>数据隔离</li><li>Key 绑空间</li><li>企业 SSO</li></ul>
           </article>
+
+          <article class="feature-card feature-card-hot" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </div>
+            <h3>哪个品牌值得投</h3>
+            <p>每个空间的产能（笔记 / 发布）、效果（线索 / 成交 / 营收）与效率（每篇线索、每篇营收）并排对比，给出排名、环比与**可执行结论**——内容够但无线索就修转化，效率高但产能低就值得加投。决策结论也能按空间重算。</p>
+            <ul class="tags"><li>空间对比</li><li>效率密度</li><li>环比排名</li><li>可执行结论</li></ul>
+          </article>
         </div>
       </div>
     </section>
@@ -654,6 +671,12 @@
             </button>
             <figcaption><strong>多品牌不串味 <em class="shot-tag">v24.0</em></strong><span>账号与数据按空间隔离 · Key 绑定生效空间 · 企业 SSO 入口</span></figcaption>
           </figure>
+          <figure class="shot shot-new" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/space-insights.png" data-caption="空间经营看板：各品牌的产能、效果、效率对比与可执行结论">
+              <img loading="lazy" src="assets/images/space-insights.png" alt="空间经营看板界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>哪个品牌值得投 <em class="shot-tag">v25.0</em></strong><span>产能 · 效果 · 效率对比 · 排名与可执行结论</span></figcaption>
+          </figure>
         </div>
 
         <div class="mobile-promo" data-reveal>
@@ -679,7 +702,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">CHANGELOG</div>
-          <h2>从 v7 到 v24，十八组能力逐步补齐</h2>
+          <h2>从 v7 到 v25，十九组能力逐步补齐</h2>
           <p>每一组能力都对应真实的运营问题，口径沉淀在项目文档中，并有回归测试守着边界。</p>
         </div>
 
@@ -769,10 +792,15 @@
             <h3>变更审计 + 多空间治理</h3>
             <p>策略变更全量留痕与一键回滚 · 工作空间隔离多品牌运营配置 · 成员角色与配额</p>
           </article>
-          <article class="version-card version-card-hot" data-reveal>
+          <article class="version-card" data-reveal>
             <span class="version">v24.0</span>
             <h3>隔离到账号与数据层</h3>
             <p>账号 / 笔记 / 草稿 / 客资 / 监控目标按空间隔离 · API Key 绑定生效空间 · 外部身份（OIDC）登录骨架</p>
+          </article>
+          <article class="version-card version-card-hot" data-reveal>
+            <span class="version">v25.0</span>
+            <h3>空间经营看板</h3>
+            <p>每个品牌的产能 / 效果 / 效率 / 结构对比、排名与可执行结论 · 决策结论按当前空间重算</p>
           </article>
         </div>
       </div>
@@ -1171,6 +1199,15 @@
             </summary>
             <div class="faq-a">
               <p>v24.0 起隔离深入到账号与数据层：账号矩阵、监控目标、采集笔记、草稿与客资都按工作空间划分，切换空间即切换可见的数据范围；历史数据在没有归属标记时按你的默认空间处理，不会丢也不会跑到别的空间。API Key 也可以绑定生效空间，与功能权限同时生效，避免一把钥匙碰到所有品牌的数据。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>多个品牌一起跑，怎么知道该往哪边加投入？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>v25.0 起有空间经营看板：把每个空间的产能（笔记、发布）、效果（互动、线索、成交、营收）与效率（每篇线索、每篇营收）并排对比，给出排名、环比与可执行结论——内容够但没线索说明要修转化，有线索没成交说明要修跟进，效率高但产能低才值得加投。决策结论也会按当前空间重算，不会把别的品牌的词混进建议里。</p>
             </div>
           </details>
         </div>

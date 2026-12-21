@@ -37,7 +37,7 @@ REQUIRED_SECTIONS = [
     "contact",
 ]
 REQUIRED_ASSETS = [
-    "assets/images/wechat-qr.webp",
+    "assets/images/wechat-qr.png",
     "assets/images/demo-poster.webp",
     "assets/videos/demo.mp4",
 ]
@@ -178,7 +178,7 @@ def run_checks() -> list[str]:
         path = ROOT / ref
         if not path.is_file() or path.stat().st_size == 0:
             errors.append(f"missing required asset: {ref}")
-    if "assets/images/wechat-qr.webp" not in html:
+    if "assets/images/wechat-qr.png" not in html:
         errors.append("contact section does not embed the WeChat QR image")
     if 'src="assets/videos/demo.mp4"' not in html:
         errors.append("page does not embed the demo video")

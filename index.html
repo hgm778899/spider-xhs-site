@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小红书全域智能获客系统 · Spider_XHS</title>
+  <meta name="description" content="基于 Spider_XHS 逆向引擎的一站式小红书运营平台：采集 → AI 创作 → 发布前门禁 → 账号矩阵 → 数据回流 → 机会闭环。">
+  <meta name="theme-color" content="#ff2442">
+  <link rel="canonical" href="https://hgm778899.github.io/spider-xhs-site/">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="apple-touch-icon" href="assets/images/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spider_XHS · 小红书获客系统">
+  <meta property="og:title" content="小红书全域智能获客系统 · Spider_XHS">
+  <meta property="og:description" content="采集 → AI 创作 → 发布前门禁 → 账号矩阵 → 数据回流 → 机会闭环。">
+  <meta property="og:url" content="https://hgm778899.github.io/spider-xhs-site/">
+  <meta property="og:image" content="https://hgm778899.github.io/spider-xhs-site/assets/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="小红书全域智能获客系统 · Spider_XHS">
+  <meta name="twitter:description" content="一套系统跑完小红书获客链路：采集、AI 创作、发布门禁、矩阵发布、归因闭环。">
+  <meta name="twitter:image" content="https://hgm778899.github.io/spider-xhs-site/assets/images/og.png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "小红书全域智能获客系统",
+    "alternateName": "Spider_XHS 全栈重制版",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Docker",
+    "description": "基于 Spider_XHS 逆向引擎的一站式小红书运营平台，覆盖采集、AI 创作、发布前门禁、账号矩阵与机会闭环。",
+    "url": "https://hgm778899.github.io/spider-xhs-site/",
+    "image": "https://hgm778899.github.io/spider-xhs-site/assets/images/og.png",
+    "author": { "@type": "Person", "name": "hgm778899", "url": "https://github.com/hgm778899" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="小红书获客系统 首页">
+        <span class="brand-tile"><img src="assets/images/logo.png" alt="" width="36" height="36"></span>
+        <span class="brand-text">
+          <strong>小红书获客系统</strong>
+          <small>SPIDER_XHS</small>
+        </span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <a href="#features">能力</a>
+        <a href="#screens">界面</a>
+        <a href="#versions">版本</a>
+        <a href="#architecture">架构</a>
+        <a href="#compare">对比</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="#contact">申请演示</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow eyebrow-light">
+            <span class="pulse-dot"></span>
+            SPIDER_XHS · v15.2
+          </div>
+          <h1>把小红书运营，<br><span class="accent">做成一条流水线</span></h1>
+          <p class="hero-lead">
+            从竞品采集、AI 改写，到发布前门禁、账号矩阵与机会闭环——
+            一套系统跑完整个获客链路，不再在十几个工具和表格之间来回切换。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#screens">
+              看真实界面
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#contact">申请演示</a>
+          </div>
+          <ul class="hero-chips" aria-label="核心特性">
+            <li>2026-10-22 签名快照</li>
+            <li>RWP 直播 / 私信</li>
+            <li>蒲公英 / 千帆</li>
+            <li>零新增采集红线</li>
+          </ul>
+          <dl class="hero-stats">
+            <div><dt>API 端点</dt><dd>379</dd></div>
+            <div><dt>运营面板</dt><dd>56</dd></div>
+            <div><dt>内置 Skills</dt><dd>17</dd></div>
+            <div><dt>自动化测试</dt><dd>871</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-label="运营总览界面预览">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser-url">小红书工作区 / 运营总览</span>
+            </div>
+            <img src="assets/images/dashboard.png" alt="小红书运营总览界面：今日抓取、内容库笔记、待发布、健康账号与热门话题" width="1600" height="1067">
+          </div>
+
+          <div class="float-card float-a" aria-hidden="true">
+            <span class="float-tag">关键词机会矩阵</span>
+            <div class="float-row"><span>iPhone摄影 · 未占位</span><strong>100 分</strong></div>
+            <div class="mini-bar"><i style="width:100%"></i></div>
+            <div class="float-row"><span>白班阿姨 · 排名靠后</span><strong>88 分</strong></div>
+            <div class="mini-bar"><i style="width:88%"></i></div>
+          </div>
+
+          <div class="float-card float-b" aria-hidden="true">
+            <span class="float-tag tag-green">发布前门禁</span>
+            <div class="float-score">
+              <div class="ring" style="--p:84"><span>84</span></div>
+              <div>
+                <strong>可发</strong>
+                <small>总分达标 · 否决 0 项</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-c" aria-hidden="true">
+            <span class="float-tag tag-amber">A/B 实验 · 结论明确</span>
+            <div class="float-row float-big"><span>实测领先第二名</span><strong>+91%</strong></div>
+            <div class="mini-bar green"><i style="width:82%"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-fade" aria-hidden="true"></div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">CAPABILITIES</div>
+          <h2>一套系统，覆盖全域运营</h2>
+          <p>不是单点脚本的拼凑，而是从数据进入到成交归因的完整工作台。分析类能力优先纯本地计算，可复现、零新增采集。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2M11 8v6M8 11h6"/></svg>
+            </div>
+            <h3>数据采集</h3>
+            <p>关键词、用户、笔记、评论、主页频道多维筛选；PC 端签名层 + Chrome 指纹请求，登录态与 Cookie 自动巡检维护。</p>
+            <ul class="tags"><li>搜索采集</li><li>评论全量</li><li>竞品监控</li><li>直播监听</li></ul>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+            </div>
+            <h3>内容工业化</h3>
+            <p>爆款复刻、AI 改写与生成、去 AI 味、一稿多发、卡片工坊。把「靠灵感」变成可复用、可质检的生产流程。</p>
+            <ul class="tags"><li>去 AI 味</li><li>爆款复刻</li><li>一稿多发</li><li>卡片工坊</li></ul>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.9 7.5 9.5 4.4-1.6 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4"/></svg>
+            </div>
+            <h3>发布前门禁</h3>
+            <p>合规 30 / 原创度 25 / 去 AI 味 20 / SEO 15 / 读者审稿 10 合成一个总分，一票否决；未参与维度自动权重归一化。</p>
+            <ul class="tags"><li>违禁词</li><li>原创度</li><li>读者审稿</li><li>自动修复路由</li></ul>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 4-6"/></svg>
+            </div>
+            <h3>搜索流量与关键词</h3>
+            <p>搜索排名追踪、关键词机会矩阵、SEO 评分校准与排名目标。把「该做哪个词」变成有分数、有目标、有验证的闭环。</p>
+            <ul class="tags"><li>名次快照</li><li>机会分</li><li>SEO 校准</li><li>排名目标</li></ul>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4"/><path d="M20 4v5h-5"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg>
+            </div>
+            <h3>私信与转化</h3>
+            <p>DM 统一收件箱、意图分类、AI 回复建议、多触点跟进序列与客资漏斗。线索自动入池，按意向等级推进。</p>
+            <ul class="tags"><li>DM 收件箱</li><li>自动回复建议</li><li>跟进序列</li><li>客资漏斗</li></ul>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            </div>
+            <h3>电商变现</h3>
+            <p>选品雷达、达人匹配、转化漏斗与成交登记。复用蒲公英 / 千帆引擎，把内容和营收对齐到同一张账上。</p>
+            <ul class="tags"><li>选品雷达</li><li>达人匹配</li><li>转化漏斗</li><li>ROI</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="section section-dark gallery-section" id="screens">
+      <div class="container">
+        <div class="section-head section-head-light" data-reveal>
+          <div class="eyebrow">SCREENSHOTS</div>
+          <h2>真实界面，不是概念图</h2>
+          <p>以下均为系统真实运行截图，使用隔离演示库中的演示数据（不含真实账号 Cookie 或生产数据）。点击图片可查看大图。</p>
+        </div>
+
+        <div class="gallery">
+          <figure class="shot" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/dashboard.png" data-caption="运营总览：今日抓取 / 待发布 / 健康账号 / 互动趋势 / 热门话题">
+              <img loading="lazy" src="assets/images/dashboard.png" alt="运营总览界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>运营总览</strong><span>把采集、待发布、互动趋势和热门话题放在同一屏</span></figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/trend-radar.png" data-caption="选题热度雷达：近 7 天供给环比、互动与自有发布覆盖，自动标记缺口">
+              <img loading="lazy" src="assets/images/trend-radar.png" alt="选题热度雷达界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>选题热度雷达</strong><span>只读本地内容库：五态判定 + 缺口一键加入选题库</span></figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/keyword-opportunity.png" data-caption="关键词机会矩阵：热度 × 名次空位 = 机会分，附判定与可执行建议">
+              <img loading="lazy" src="assets/images/keyword-opportunity.png" alt="关键词机会矩阵界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>关键词机会矩阵</strong><span>哪个词有流量、自己却没占到位置，一眼看清</span></figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/search-rank.png" data-caption="搜索排名追踪：名次快照、自有笔记识别与名次趋势">
+              <img loading="lazy" src="assets/images/search-rank.png" alt="搜索排名追踪界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>搜索排名追踪</strong><span>记录完整名次快照，区分自有笔记与竞品</span></figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/publish-gate.png" data-caption="发布前门禁：总分 84 可发，五维明细 + 修复建议 + 去修复">
+              <img loading="lazy" src="assets/images/publish-gate.png" alt="发布前门禁体检结果界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>发布前门禁</strong><span>合规 / 原创 / AI 味 / SEO / 读者审稿合成总分</span></figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/humanizer.png" data-caption="去 AI 味：命中 4 类信号，给出 AI 味分数与逐条改写建议">
+              <img loading="lazy" src="assets/images/humanizer.png" alt="去 AI 味检测结果界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>去 AI 味</strong><span>纯本地规则检测，分数 + 命中信号 + 改写建议</span></figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/ab-lab.png" data-caption="A/B 实验台：4 个标题变体实测对比，结论明确，沉淀标题公式战绩">
+              <img loading="lazy" src="assets/images/ab-lab.png" alt="A/B 实验台详情界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>A/B 实验台</strong><span>预估 → 实测 → 判定胜出 → 标题公式胜率榜</span></figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/daily-plan.png" data-caption="今日计划：热点缺口、选题库、复盘等汇总为可勾选的行动清单">
+              <img loading="lazy" src="assets/images/daily-plan.png" alt="今日计划界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>今日计划</strong><span>热度缺口 / 选题库 / 客资 / 草稿 / 复盘，自动生成</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="banner-wrap" data-reveal>
+          <img loading="lazy" src="assets/images/banner.webp" alt="小红书全域智能获客系统能力横幅" width="1600" height="560">
+        </div>
+      </div>
+    </section>
+
+    <!-- Versions -->
+    <section class="section" id="versions">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">CHANGELOG</div>
+          <h2>从 v7 到 v15，九组能力逐步补齐</h2>
+          <p>每一组「三件套」都对应真实的运营问题，口径沉淀在项目文档中，并有回归测试守着边界。</p>
+        </div>
+
+        <div class="version-grid">
+          <article class="version-card" data-reveal>
+            <span class="version">v7.0</span>
+            <h3>AI 可见度</h3>
+            <p>GEO 推荐位监测 · 舆情雷达 · 读者视角审稿</p>
+          </article>
+          <article class="version-card" data-reveal>
+            <span class="version">v8.0</span>
+            <h3>内容工业化</h3>
+            <p>去 AI 味 · 一稿多发 · 运营日报</p>
+          </article>
+          <article class="version-card" data-reveal>
+            <span class="version">v9.0</span>
+            <h3>内容生产闭环</h3>
+            <p>选题热度雷达 · 发布前门禁 · 自动驾驶流水线</p>
+          </article>
+          <article class="version-card" data-reveal>
+            <span class="version">v10.0</span>
+            <h3>多形态产出与实验</h3>
+            <p>卡片工坊 · 跨平台适配 · A/B 实验台</p>
+          </article>
+          <article class="version-card" data-reveal>
+            <span class="version">v11.0</span>
+            <h3>电商变现</h3>
+            <p>选品雷达 · 达人匹配 · 转化漏斗</p>
+          </article>
+          <article class="version-card" data-reveal>
+            <span class="version">v12.0</span>
+            <h3>账号人设与行动</h3>
+            <p>人群洞察 · 文风画像 · 今日计划</p>
+          </article>
+          <article class="version-card" data-reveal>
+            <span class="version">v13.x</span>
+            <h3>智能私信与转化</h3>
+            <p>AI 回复建议 · DM 收件箱 · 跟进序列 · IM 同步</p>
+          </article>
+          <article class="version-card" data-reveal>
+            <span class="version">v14.x</span>
+            <h3>搜索流量与关键词</h3>
+            <p>排名追踪 · 机会矩阵 · SEO 校准 · 真实数据激活</p>
+          </article>
+          <article class="version-card version-card-hot" data-reveal>
+            <span class="version">v15.x</span>
+            <h3>机会 → 生产 → 验证闭环</h3>
+            <p>关键词内容计划 · 排名目标 · 内容归因 · 时区与备份加固</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section section-soft" id="architecture">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">ARCHITECTURE</div>
+          <h2>从采集到归因，一条完整链路</h2>
+          <p>API 层不直接依赖 SDK，Adapter 保持薄封装，Service 不依赖 FastAPI——引擎可替换，业务可测试。</p>
+        </div>
+
+        <ol class="pipeline" data-reveal>
+          <li><span>01</span><strong>采集</strong><small>搜索 / 笔记 / 评论 / 直播 / 私信</small></li>
+          <li><span>02</span><strong>内容库</strong><small>素材、标签、去重、回收站</small></li>
+          <li><span>03</span><strong>AI 创作</strong><small>改写、生成、去 AI 味、复刻</small></li>
+          <li><span>04</span><strong>发布门禁</strong><small>五维评分 + 一票否决</small></li>
+          <li><span>05</span><strong>矩阵发布</strong><small>定时队列、错峰、失败重试</small></li>
+          <li><span>06</span><strong>数据回流</strong><small>排名、客资、成交、归因</small></li>
+        </ol>
+
+        <div class="arch-grid">
+          <div class="arch-card" data-reveal>
+            <h3>技术栈</h3>
+            <div class="stack-chips">
+              <span>Python 3.10+</span><span>FastAPI</span><span>SQLAlchemy 2.0</span><span>Alembic</span>
+              <span>APScheduler</span><span>Pydantic 2</span><span>curl_cffi</span><span>Node.js 20+</span>
+              <span>React 19</span><span>TypeScript 5.9</span><span>Vite 7</span><span>Ant Design 6</span>
+              <span>Docker</span><span>SQLite / MySQL</span>
+            </div>
+          </div>
+          <div class="arch-card" data-reveal>
+            <h3>可靠性设计</h3>
+            <ul class="check-list">
+              <li>SQLite WAL + busy_timeout，迁移与应用单一写者</li>
+              <li>每日 03:30 热备份，integrity_check 自证后才轮转</li>
+              <li>登录 5 次失败锁定 15 分钟，Cookie 每 2 小时巡检</li>
+              <li>RBAC 三角色 + 全局 viewer 写保护 + 审计日志</li>
+              <li>调度器启动自检与 SQLite 损坏隔离机制</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">WHY THIS</div>
+          <h2>不是又一个采集脚本</h2>
+          <p>在 Spider_XHS 引擎之上重制为完整运营系统：前端自适应、明暗双主题、发布闭环与可靠性工程全部补齐。</p>
+        </div>
+
+        <div class="compare-wrap" data-reveal>
+          <div class="compare" role="table" aria-label="与普通采集脚本对比">
+            <div class="compare-row compare-head" role="row">
+              <div role="columnheader">维度</div>
+              <div role="columnheader">普通采集脚本</div>
+              <div role="columnheader">本系统</div>
+            </div>
+            <div class="compare-row" role="row">
+              <div role="cell">签名引擎</div>
+              <div role="cell" class="dim">版本随缘，易失效</div>
+              <div role="cell">2026-10-22 快照，Chrome 152 复核</div>
+            </div>
+            <div class="compare-row" role="row">
+              <div role="cell">直播 / 私信</div>
+              <div role="cell" class="dim">基本没有</div>
+              <div role="cell">RWP WebSocket 长连接 + HTTP 兜底</div>
+            </div>
+            <div class="compare-row" role="row">
+              <div role="cell">发布链路</div>
+              <div role="cell" class="dim">手动复制粘贴</div>
+              <div role="cell">创作者平台自动发布 + 定时任务队列</div>
+            </div>
+            <div class="compare-row" role="row">
+              <div role="cell">内容质量</div>
+              <div role="cell" class="dim">凭感觉</div>
+              <div role="cell">发布前门禁五维评分 + 自动修复路由</div>
+            </div>
+            <div class="compare-row" role="row">
+              <div role="cell">数据闭环</div>
+              <div role="cell" class="dim">散落在表格里</div>
+              <div role="cell">机会矩阵 → 内容计划 → 排名验证 → 客资归因</div>
+            </div>
+            <div class="compare-row" role="row">
+              <div role="cell">工程保障</div>
+              <div role="cell" class="dim">无</div>
+              <div role="cell">RBAC、审计、备份自证、871 条自动化测试</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section class="section cta-section" id="contact">
+      <div class="container">
+        <div class="cta-card" data-reveal>
+          <div class="cta-glow" aria-hidden="true"></div>
+          <div class="eyebrow eyebrow-light">GET ACCESS</div>
+          <h2>想看它在你自己的账号上跑一遍？</h2>
+          <p>项目当前为私有部署，按需开放演示与授权。演示环境包含真实的采集链路、发布门禁、搜索排名与归因闭环。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/hgm778899" target="_blank" rel="noopener">
+              在 GitHub 联系作者
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#features">再看功能清单</a>
+          </div>
+          <p class="cta-note">联系时请简单说明使用场景（账号数量 / 内容方向 / 当前瓶颈），我会据此说明适配方式与演示安排。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-tile"><img src="assets/images/logo.png" alt="" width="32" height="32"></span>
+        <div>
+          <strong>小红书全域智能获客系统</strong>
+          <small>基于 Spider_XHS 逆向引擎构建的全栈重制版</small>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#features">能力</a>
+        <a href="#screens">界面</a>
+        <a href="#versions">版本</a>
+        <a href="https://github.com/hgm778899" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="footer-note">
+        本项目为第三方工具，与小红书官方无关联。请遵守平台规则与相关法律法规，合理控制请求频率。<br>
+        页面截图使用隔离演示库中的演示数据，不包含真实账号 Cookie 或生产数据。© 2026 hgm778899
+      </p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭大图">×</button>
+    <img src="" alt="" id="lightbox-img">
+    <p id="lightbox-caption"></p>
+  </dialog>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hgm778899.github.io/spider-xhs-site/sitemap.xml

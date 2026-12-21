@@ -153,6 +153,14 @@
           "@type": "Answer",
           "text": "v18.0 起素材有完整的版权台账：授权类型（自有 / 外部授权 / AI 生成 / 素材库）、授权范围（仅内部 / 可商用 / 全平台）、到期时间与署名要求逐条登记，授权、续期、撤销、复核、到期全程留痕，一键可扫描到期素材。过期、授权被撤销、或仅限内部却要发站外的素材，会在发布前体检里直接阻断；需要署名的会给出提示。"
         }
+      },
+      {
+        "@type": "Question",
+        "name": "数据这么多，怎么知道下一步该做什么？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "v19.0 起有决策看板：把采集、发布、排名、线索、成交的数据按固定口径汇总成带证据的结论——该做什么（未占位的高分词、正在上升的缺口、今日清单、已启用工作流）、哪里漏水（有笔记没有线索、线索没成交、发布失败率偏高、门禁拦截偏多）、什么在见效（已占位的关键词、A/B 胜出的标题公式、已成交的商品）。同时按账号、关键词、平台、主题四个维度对比效果与环比，并可导出周期报告（Markdown / CSV）。"
+        }
       }
     ]
   }
@@ -196,7 +204,7 @@
         <div class="hero-copy">
           <div class="eyebrow eyebrow-light">
             <span class="pulse-dot"></span>
-            SPIDER_XHS · v18.0
+            SPIDER_XHS · v19.0
           </div>
           <h1>把小红书运营，<br><span class="accent">做成一条流水线</span></h1>
           <p class="hero-lead">
@@ -398,6 +406,15 @@
             <p>手机上一屏回答三件事：今天还有哪些没做、现在有没有东西坏了、系统还在不在跑。失败项可以直接在手机上重试。</p>
             <ul class="tags"><li>移动优先</li><li>一屏速览</li><li>一键重试</li><li>可装桌面</li></ul>
           </article>
+
+          <article class="feature-card feature-card-hot" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5.5-5.5 2 2-5.5Z"/></svg>
+            </div>
+            <h3>决策看板</h3>
+            <p>把散在各页面的数据汇成带证据的结论：<strong>该做什么</strong>（机会词、热度缺口、今日清单）、<strong>哪里漏水</strong>（有笔记无线索、发布失败率、门禁拦截）、<strong>什么在见效</strong>（已占位的词、A/B 胜出的公式、已成交商品），并按账号 / 关键词 / 平台 / 主题四个维度对比效果与环比。</p>
+            <ul class="tags"><li>带证据的结论</li><li>四维效果矩阵</li><li>环比上期</li><li>报告导出</li></ul>
+          </article>
         </div>
       </div>
     </section>
@@ -516,6 +533,12 @@
             </button>
             <figcaption><strong>跨平台发布包 <em class="shot-tag">v18.0</em></strong><span>成品稿 · 字数自检 · 状态跟踪 · 链接回填</span></figcaption>
           </figure>
+          <figure class="shot shot-new" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/decisions.png" data-caption="决策看板与效果对比：漏斗、带证据的三组结论、四维效果矩阵与环比">
+              <img loading="lazy" src="assets/images/decisions.png" alt="决策看板与效果对比界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>决策看板 <em class="shot-tag">v19.0</em></strong><span>该做什么 · 哪里漏水 · 什么在见效（每条带证据）</span></figcaption>
+          </figure>
         </div>
 
         <div class="mobile-promo" data-reveal>
@@ -541,7 +564,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">CHANGELOG</div>
-          <h2>从 v7 到 v18，十二组能力逐步补齐</h2>
+          <h2>从 v7 到 v19，十三组能力逐步补齐</h2>
           <p>每一组能力都对应真实的运营问题，口径沉淀在项目文档中，并有回归测试守着边界。</p>
         </div>
 
@@ -601,10 +624,15 @@
             <h3>运营动线 + 失败闭环</h3>
             <p>统一素材库 · 统一失败中心与一键重试 · 告警外发 · 发布前体检 · 今日计划一键执行 + 团队审批</p>
           </article>
-          <article class="version-card version-card-hot" data-reveal>
+          <article class="version-card" data-reveal>
             <span class="version">v18.0</span>
             <h3>跨平台发布 + 版权台账</h3>
             <p>跨平台发布包（成品稿 / 状态 / 导出）· 素材版权台账（授权 / 续期 / 到期）· 移动端一屏巡检</p>
+          </article>
+          <article class="version-card version-card-hot" data-reveal>
+            <span class="version">v19.0</span>
+            <h3>决策看板与效果对比</h3>
+            <p>带证据的结论层：该做什么 / 哪里漏水 / 什么在见效 · 账号·关键词·平台·主题四维效果矩阵与环比 · 周期报告导出</p>
           </article>
         </div>
       </div>
@@ -949,6 +977,15 @@
             </summary>
             <div class="faq-a">
               <p>v18.0 起素材有完整的版权台账：授权类型（自有 / 外部授权 / AI 生成 / 素材库）、授权范围（仅内部 / 可商用 / 全平台）、到期时间与署名要求逐条登记，授权、续期、撤销、复核、到期全程留痕，一键可扫描到期素材。过期、授权被撤销、或仅限内部却要发站外的素材，会在发布前体检里直接阻断；需要署名的会给出提示。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>数据这么多，怎么知道下一步该做什么？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>v19.0 起有决策看板：把采集、发布、排名、线索、成交的数据按固定口径汇总成带证据的结论——该做什么（未占位的高分词、正在上升的缺口、今日清单、已启用工作流）、哪里漏水（有笔记没有线索、线索没成交、发布失败率偏高、门禁拦截偏多）、什么在见效（已占位的关键词、A/B 胜出的标题公式、已成交的商品）。同时按账号、关键词、平台、主题四个维度对比效果与环比，并可导出周期报告（Markdown / CSV）。</p>
             </div>
           </details>
         </div>

@@ -37,6 +37,78 @@
     "author": { "@type": "Person", "name": "hgm778899", "url": "https://github.com/hgm778899" }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "会不会导致账号被限流或封号？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "系统做的是自动化采集、发布与本地分析，内置请求节流、登录态巡检和会话过期即停，但不会绕过平台风控。任何自动化工具都无法承诺零风险，实际风险取决于使用频率与内容合规程度；建议控制请求频率、遵守平台规则，先在低频使用下验证。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "数据存在哪里？账号 Cookie 安全吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "系统私有化部署，数据保存在你自己的数据库（SQLite 或 MySQL）里；Cookie 与 API Key 使用 Fernet 加密存储，不会回传到我们的服务器。只有你主动配置并调用文本模型时，提交的文案才会发往你选择的模型服务商。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "部署需要什么环境？不会写代码能用吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "一台能运行 Docker 的机器（本机或云服务器）即可，前后端与签名运行时都打包在镜像里。日常运营在浏览器中完成；首次部署、扫码登录和模型配置可按文档操作，需要时可以远程协助。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "没有 AI 模型能用吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以。选题雷达、关键词机会矩阵、SEO 校准、发布门禁的合规/原创度/去 AI 味/SEO 维度、A/B 实验判定、客资与归因、今日计划都是纯本地规则，不依赖模型。GEO 监测、AI 改写、读者审稿等可选能力才需要默认文本模型（OpenAI 兼容接口）；模型不可用时会自动降级或跳过，不阻断主流程。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "支持多账号和多平台吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "小红书支持多账号矩阵、定时发布队列与 RBAC 三角色（管理员 / 运营 / 只读）；核心采集与发布链路聚焦小红书。跨平台适配可以把一稿改写为抖音、公众号、B 站、知乎、微博版本并做字数与合规自检，但只改写、不自动发布。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "演示环境用的是真实数据吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "演示环境与页面截图使用同一个隔离演示库，由 scripts/seed_demo.py 生成合成数据，不含真实账号 Cookie 或生产数据；覆盖运营总览、热度雷达、机会矩阵、发布门禁、去 AI 味、A/B 实验与今日计划。正式使用时采集的是你自己账号的数据。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "怎么收费？多久能交付？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "按场景私有部署与授权，费用取决于账号数量、需要的模块与部署方式，演示和需求沟通不收费。会在确认场景后给出方案与报价；交付周期同样按部署范围和账号接入进度确定。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "数据备份和升级怎么做？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "内置每日 03:30 热备份、完整性校验与 7 天轮转，损坏的备份会被隔离而不会挤掉可用备份，另有宿主机定时兜底。升级通过重建镜像完成，容器启动时自动执行数据库迁移，避免多写者导致 SQLite 损坏。"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -54,7 +126,9 @@
         <a href="#features">能力</a>
         <a href="#screens">界面</a>
         <a href="#versions">版本</a>
-        <a href="#architecture">架构</a>
+        <a href="#scenarios">场景</a>
+        <a href="#delivery">交付</a>
+        <a href="#faq">FAQ</a>
         <a href="#compare">对比</a>
       </nav>
       <div class="nav-actions">
@@ -333,8 +407,70 @@
       </div>
     </section>
 
+    <!-- Scenarios -->
+    <section class="section section-soft" id="scenarios">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">SCENARIOS</div>
+          <h2>三个典型场景，看它怎么用</h2>
+          <p>不是每个账号都需要全部模块。下面用三类常见账号说明能力如何组合，示例数据与上方截图同源，不代表真实客户或效果承诺。</p>
+        </div>
+
+        <div class="scenario-grid">
+          <article class="scenario-card" data-reveal>
+            <div class="scenario-top">
+              <span class="scenario-tag">个人 IP · 内容创作者</span>
+              <span class="scenario-index">01</span>
+            </div>
+            <h3>把「靠灵感」变成稳定的选题与标题</h3>
+            <p class="scenario-pain">选题靠刷、发布凭感觉，发完也不知道有没有效果。</p>
+            <ul class="scenario-steps">
+              <li>热度雷达与机会矩阵找词</li>
+              <li>关键词内容计划 + 去 AI 味</li>
+              <li>发布前门禁把关后排队</li>
+              <li>排名目标与实际名次验证</li>
+            </ul>
+          </article>
+
+          <article class="scenario-card" data-reveal>
+            <div class="scenario-top">
+              <span class="scenario-tag">本地生活 · 服务获客</span>
+              <span class="scenario-index">02</span>
+            </div>
+            <h3>让每一篇笔记都接得住咨询</h3>
+            <p class="scenario-pain">有评论和私信，但跟进靠人记，说不清哪篇笔记带来了线索。</p>
+            <ul class="scenario-steps">
+              <li>搜索排名占住行业关键词</li>
+              <li>私信收件箱 + 意图分类</li>
+              <li>客资自动入池与跟进序列</li>
+              <li>转化漏斗与内容归因</li>
+            </ul>
+          </article>
+
+          <article class="scenario-card" data-reveal>
+            <div class="scenario-top">
+              <span class="scenario-tag">品牌 · 电商团队</span>
+              <span class="scenario-index">03</span>
+            </div>
+            <h3>多账号、多形态，产能不再卡壳</h3>
+            <p class="scenario-pain">账号一多就顾不过来，内容形态和标题全靠手动试。</p>
+            <ul class="scenario-steps">
+              <li>选品雷达与达人匹配</li>
+              <li>一稿多发 / 卡片工坊 / A/B 实验台</li>
+              <li>矩阵发布、错峰与失败重试</li>
+              <li>运营日报与团队角色权限</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="scenario-note" data-reveal>
+          演示库围绕「iPhone摄影」「白班阿姨」「了不起的平凡人」等示例关键词构造；案例用于说明功能组合方式，不构成涨粉、线索或营收承诺。
+        </p>
+      </div>
+    </section>
+
     <!-- Architecture -->
-    <section class="section section-soft" id="architecture">
+    <section class="section" id="architecture">
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">ARCHITECTURE</div>
@@ -371,6 +507,56 @@
               <li>调度器启动自检与 SQLite 损坏隔离机制</li>
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery -->
+    <section class="section section-soft" id="delivery">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">DELIVERY</div>
+          <h2>从沟通到上线，通常这样推进</h2>
+          <p>私有化部署在你的服务器或本机，按账号规模与使用场景确定交付范围；具体周期与费用在沟通后给出。</p>
+        </div>
+
+        <ol class="delivery-steps">
+          <li data-reveal>
+            <span class="delivery-num">01</span>
+            <h3>需求沟通</h3>
+            <p>明确账号数量、内容方向、当前流程与瓶颈，判断哪些模块真正用得上。</p>
+          </li>
+          <li data-reveal>
+            <span class="delivery-num">02</span>
+            <h3>演示环境</h3>
+            <p>提供隔离演示库与演示账号，先看真实界面和完整链路，不接触你的账号数据。</p>
+          </li>
+          <li data-reveal>
+            <span class="delivery-num">03</span>
+            <h3>私有部署</h3>
+            <p>Docker 单服务或 + MySQL 部署到你的服务器 / 本机，按需配置文本模型与网络环境。</p>
+          </li>
+          <li data-reveal>
+            <span class="delivery-num">04</span>
+            <h3>账号接入</h3>
+            <p>扫码登录绑定小红书账号，初始化关键词组与内容库，跑通采集、门禁、发布与归因。</p>
+          </li>
+          <li data-reveal>
+            <span class="delivery-num">05</span>
+            <h3>培训与迭代</h3>
+            <p>交付部署文档与操作说明，按使用反馈调整配置与适配，版本更新同步说明。</p>
+          </li>
+        </ol>
+
+        <div class="delivery-includes" data-reveal>
+          <div class="delivery-list">
+            <strong>交付包含</strong>
+            <span>Docker 部署配置</span>
+            <span>演示数据脚本 <code>scripts/seed_demo.py</code></span>
+            <span>操作与备份说明</span>
+            <span>上线后答疑与版本更新</span>
+          </div>
+          <p>演示与需求沟通不收费；效果取决于内容质量、账号基础与执行频率，不对具体涨粉或线索数字做承诺。</p>
         </div>
       </div>
     </section>
@@ -422,6 +608,92 @@
               <div role="cell">RBAC、审计、备份自证、871 条自动化测试</div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-soft" id="faq">
+      <div class="container faq-layout">
+        <div class="section-head faq-head" data-reveal>
+          <div class="eyebrow">FAQ</div>
+          <h2>常见问题</h2>
+          <p>关于风险、数据安全、部署与计费，先把最容易顾虑的几件事说清楚。</p>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" open>
+            <summary>
+              <span>会不会导致账号被限流或封号？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>系统做的是自动化采集、发布与本地分析，内置请求节流、登录态巡检和会话过期即停，但不会绕过平台风控。任何自动化工具都无法承诺零风险，实际风险取决于使用频率与内容合规程度；建议控制请求频率、遵守平台规则，先在低频使用下验证。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>数据存在哪里？账号 Cookie 安全吗？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>系统私有化部署，数据保存在你自己的数据库（SQLite 或 MySQL）里；Cookie 与 API Key 使用 Fernet 加密存储，不会回传到我们的服务器。只有你主动配置并调用文本模型时，提交的文案才会发往你选择的模型服务商。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>部署需要什么环境？不会写代码能用吗？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>一台能运行 Docker 的机器（本机或云服务器）即可，前后端与签名运行时都打包在镜像里。日常运营在浏览器中完成；首次部署、扫码登录和模型配置可按文档操作，需要时可以远程协助。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>没有 AI 模型能用吗？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>可以。选题雷达、关键词机会矩阵、SEO 校准、发布门禁的合规 / 原创度 / 去 AI 味 / SEO 维度、A/B 实验判定、客资与归因、今日计划都是纯本地规则，不依赖模型。GEO 监测、AI 改写、读者审稿等可选能力才需要默认文本模型（OpenAI 兼容接口）；模型不可用时会自动降级或跳过，不阻断主流程。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>支持多账号和多平台吗？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>小红书支持多账号矩阵、定时发布队列与 RBAC 三角色（管理员 / 运营 / 只读）；核心采集与发布链路聚焦小红书。跨平台适配可以把一稿改写为抖音、公众号、B 站、知乎、微博版本并做字数与合规自检，但只改写、不自动发布。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>演示环境用的是真实数据吗？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>演示环境与页面截图使用同一个隔离演示库，由 <code>scripts/seed_demo.py</code> 生成合成数据，不含真实账号 Cookie 或生产数据；覆盖运营总览、热度雷达、机会矩阵、发布门禁、去 AI 味、A/B 实验与今日计划。正式使用时采集的是你自己账号的数据。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>怎么收费？多久能交付？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>按场景私有部署与授权，费用取决于账号数量、需要的模块与部署方式，演示和需求沟通不收费。会在确认场景后给出方案与报价；交付周期同样按部署范围和账号接入进度确定。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>数据备份和升级怎么做？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>内置每日 03:30 热备份、完整性校验与 7 天轮转，损坏的备份会被隔离而不会挤掉可用备份，另有宿主机定时兜底。升级通过重建镜像完成，容器启动时自动执行数据库迁移，避免多写者导致 SQLite 损坏。</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -484,7 +756,9 @@
       <div class="footer-links">
         <a href="#features">能力</a>
         <a href="#screens">界面</a>
-        <a href="#versions">版本</a>
+        <a href="#scenarios">场景</a>
+        <a href="#delivery">交付</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/hgm778899" target="_blank" rel="noopener">GitHub</a>
       </div>
       <p class="footer-note">

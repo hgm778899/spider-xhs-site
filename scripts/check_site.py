@@ -36,6 +36,11 @@ REQUIRED_SECTIONS = [
     "faq",
     "contact",
 ]
+REQUIRED_ASSETS = [
+    "assets/images/wechat-qr.webp",
+    "assets/images/demo-poster.webp",
+    "assets/videos/demo.mp4",
+]
 REQUIRED_META = [
     ("name", "description"),
     ("name", "viewport"),
@@ -167,6 +172,16 @@ def run_checks() -> list[str]:
     for script in parser.scripts:
         if not _local_path(script).is_file():
             errors.append(f"missing script: {script}")
+
+    # Required media assets (WeChat QR + demo video/poster)
+    for ref in REQUIRED_ASSETS:
+        path = ROOT / ref
+        if not path.is_file() or path.stat().st_size == 0:
+            errors.append(f"missing required asset: {ref}")
+    if "assets/images/wechat-qr.webp" not in html:
+        errors.append("contact section does not embed the WeChat QR image")
+    if 'src="assets/videos/demo.mp4"' not in html:
+        errors.append("page does not embed the demo video")
 
     # Meta tags
     for key, value in REQUIRED_META:

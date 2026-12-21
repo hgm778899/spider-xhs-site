@@ -874,6 +874,42 @@ button {
   background: #0d0609;
 }
 
+/* ---- v16.0 highlight ---- */
+.feature-card-hot {
+  border-color: rgba(255, 95, 125, 0.4);
+  box-shadow: 0 18px 44px rgba(255, 36, 66, 0.1);
+}
+
+.feature-card-hot::after {
+  content: "v16.0";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 36, 66, 0.12);
+  color: var(--red-deep);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.shot-new {
+  border-color: rgba(255, 95, 125, 0.35);
+}
+
+.shot-tag {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 36, 66, 0.12);
+  color: #ff5f7d;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
 /* ---- gallery ---- */
 .gallery {
   display: grid;

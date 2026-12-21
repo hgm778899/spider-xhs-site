@@ -137,6 +137,22 @@
           "@type": "Answer",
           "text": "v17.0 起提供统一素材库（内容哈希去重、标签检索、来源与版权标注、跨草稿与笔记复用）、发布前体检（账号状态、Cookie 有效期、素材齐备、发布频次上限、正文与话题检查）以及团队审批流（运营提交 → 管理员审批 → 通过后按动作进入发布队列，全程留痕）；今日计划里的选题与工作流清单项支持一键执行，直接产出草稿。"
         }
+      },
+      {
+        "@type": "Question",
+        "name": "除了小红书，还能发到别的平台吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "v18.0 起提供跨平台发布包：同一篇内容生成抖音、公众号、B 站、知乎、微博等平台的成品稿，带字数与合规自检、话题清单和状态跟踪（待发布 → 已复制 → 已发布），可导出 Markdown。需要说明的是，这些平台没有可用的官方发布接口，所以是半自动的——系统负责出稿与跟踪，人工在目标平台发布后回填链接，不存在“自动发到抖音”这种情况。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "素材版权到期了会怎么处理？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "v18.0 起素材有完整的版权台账：授权类型（自有 / 外部授权 / AI 生成 / 素材库）、授权范围（仅内部 / 可商用 / 全平台）、到期时间与署名要求逐条登记，授权、续期、撤销、复核、到期全程留痕，一键可扫描到期素材。过期、授权被撤销、或仅限内部却要发站外的素材，会在发布前体检里直接阻断；需要署名的会给出提示。"
+        }
       }
     ]
   }
@@ -180,7 +196,7 @@
         <div class="hero-copy">
           <div class="eyebrow eyebrow-light">
             <span class="pulse-dot"></span>
-            SPIDER_XHS · v17.0
+            SPIDER_XHS · v18.0
           </div>
           <h1>把小红书运营，<br><span class="accent">做成一条流水线</span></h1>
           <p class="hero-lead">
@@ -355,6 +371,33 @@
             <p>发之前先查账号状态、Cookie 有效期、素材、频次与话题；多人协作时走「提交 → 审批 → 进发布队列」，全程留痕。</p>
             <ul class="tags"><li>发布前体检</li><li>频次上限</li><li>审批留痕</li><li>一键执行</li></ul>
           </article>
+
+          <article class="feature-card feature-card-hot" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M17 16l3 3 3-3"/></svg>
+            </div>
+            <h3>跨平台发布包</h3>
+            <p>同一篇内容生成抖音 / 公众号 / B 站 / 知乎 / 微博的成品稿，带字数与合规自检、话题清单与状态跟踪（待发布 → 已复制 → 已发布）。除小红书外无官方发布接口，为半自动：系统出稿，人工发布后回填链接。</p>
+            <ul class="tags"><li>成品稿</li><li>发布状态</li><li>链接回填</li><li>Markdown 导出</li></ul>
+          </article>
+
+          <article class="feature-card feature-card-hot" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>素材版权台账</h3>
+            <p>授权类型、授权范围、到期时间与署名要求逐条登记，授权·续期·撤销·到期全程留痕；过期或仅限内部的素材会在发布前体检里直接阻断。</p>
+            <ul class="tags"><li>授权登记</li><li>到期扫描</li><li>发布阻断</li><li>署名要求</li></ul>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+            </div>
+            <h3>移动端巡检</h3>
+            <p>手机上一屏回答三件事：今天还有哪些没做、现在有没有东西坏了、系统还在不在跑。失败项可以直接在手机上重试。</p>
+            <ul class="tags"><li>移动优先</li><li>一屏速览</li><li>一键重试</li><li>可装桌面</li></ul>
+          </article>
         </div>
       </div>
     </section>
@@ -467,6 +510,24 @@
             </button>
             <figcaption><strong>团队审批中心 <em class="shot-tag">v17.0</em></strong><span>提交 → 审批 → 进发布队列，全程留痕</span></figcaption>
           </figure>
+          <figure class="shot shot-new" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/cross-publish.png" data-caption="跨平台发布包：成品稿、字数与自检、状态跟踪与发布链接回填">
+              <img loading="lazy" src="assets/images/cross-publish.png" alt="跨平台发布包界面" width="1600" height="1067">
+            </button>
+            <figcaption><strong>跨平台发布包 <em class="shot-tag">v18.0</em></strong><span>成品稿 · 字数自检 · 状态跟踪 · 链接回填</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="mobile-promo" data-reveal>
+          <div class="mobile-promo-text">
+            <div class="eyebrow">MOBILE FIRST</div>
+            <h3>手机上一屏看完今天的状态</h3>
+            <p>运营一天里最常问的三件事——「今天还有哪些没做」「现在有没有东西坏了」「系统还在不在跑」——在手机上不用开好几个页面。失败项可以直接在手机上重试。</p>
+            <ul class="tags"><li>今日清单</li><li>失败一键重试</li><li>调度与新鲜度</li><li>可装桌面</li></ul>
+          </div>
+          <figure class="mobile-shot">
+            <img loading="lazy" src="assets/images/mobile-check.png" alt="移动端巡检界面（手机视图）" width="780" height="1688">
+          </figure>
         </div>
 
         <div class="banner-wrap" data-reveal>
@@ -480,7 +541,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">CHANGELOG</div>
-          <h2>从 v7 到 v17，十一组能力逐步补齐</h2>
+          <h2>从 v7 到 v18，十二组能力逐步补齐</h2>
           <p>每一组能力都对应真实的运营问题，口径沉淀在项目文档中，并有回归测试守着边界。</p>
         </div>
 
@@ -535,10 +596,15 @@
             <h3>运营自动化中枢</h3>
             <p>工作流编排（定时 / 事件触发 + 矩阵分发）· 运行健康与数据新鲜度 · 迁移护栏</p>
           </article>
-          <article class="version-card version-card-hot" data-reveal>
+          <article class="version-card" data-reveal>
             <span class="version">v17.0</span>
             <h3>运营动线 + 失败闭环</h3>
             <p>统一素材库 · 统一失败中心与一键重试 · 告警外发 · 发布前体检 · 今日计划一键执行 + 团队审批</p>
+          </article>
+          <article class="version-card version-card-hot" data-reveal>
+            <span class="version">v18.0</span>
+            <h3>跨平台发布 + 版权台账</h3>
+            <p>跨平台发布包（成品稿 / 状态 / 导出）· 素材版权台账（授权 / 续期 / 到期）· 移动端一屏巡检</p>
           </article>
         </div>
       </div>
@@ -865,6 +931,24 @@
             </summary>
             <div class="faq-a">
               <p>v17.0 起提供统一素材库（内容哈希去重、标签检索、来源与版权标注、跨草稿与笔记复用）、发布前体检（账号状态、Cookie 有效期、素材齐备、发布频次上限、正文与话题检查）以及团队审批流（运营提交 → 管理员审批 → 通过后按动作进入发布队列，全程留痕）；今日计划里的选题与工作流清单项支持一键执行，直接产出草稿。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>除了小红书，还能发到别的平台吗？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>v18.0 起提供跨平台发布包：同一篇内容生成抖音、公众号、B 站、知乎、微博等平台的成品稿，带字数与合规自检、话题清单和状态跟踪（待发布 → 已复制 → 已发布），可导出 Markdown。需要说明的是，这些平台没有可用的官方发布接口，所以是半自动的——系统负责出稿与跟踪，人工在目标平台发布后回填链接，不存在“自动发到抖音”这种情况。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>素材版权到期了会怎么处理？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>v18.0 起素材有完整的版权台账：授权类型（自有 / 外部授权 / AI 生成 / 素材库）、授权范围（仅内部 / 可商用 / 全平台）、到期时间与署名要求逐条登记，授权、续期、撤销、复核、到期全程留痕，一键可扫描到期素材。过期、授权被撤销、或仅限内部却要发站外的素材，会在发布前体检里直接阻断；需要署名的会给出提示。</p>
             </div>
           </details>
         </div>

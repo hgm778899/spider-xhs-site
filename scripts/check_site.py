@@ -38,6 +38,8 @@ REQUIRED_SECTIONS = [
 ]
 REQUIRED_ASSETS = [
     "assets/images/wechat-qr.png",
+    "assets/images/cross-publish.png",
+    "assets/images/mobile-check.png",
     "assets/images/demo-poster.webp",
     "assets/videos/demo.mp4",
 ]

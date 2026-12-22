@@ -220,6 +220,14 @@
       },
       {
         "@type": "Question",
+        "name": "告警太多看不过来怎么办？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "v28.0 起告警通知自动去重：同一类失败告警（比如账号 Cookie 失效导致的监控失败）12 小时内只提醒一次，不会每 5 分钟刷一遍屏幕；而「发现 N 篇新笔记」这类成果通知每次都真实送达。过期通知自动清理（已读 7 天、未读 30 天、总量上限 5,000 条），通知列表始终保持轻快，还有体检接口能看到总量、未读与重复告警的统计。"
+        }
+      },
+      {
+        "@type": "Question",
         "name": "数据库要是坏了怎么办？",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -268,7 +276,7 @@
         <div class="hero-copy">
           <div class="eyebrow eyebrow-light">
             <span class="pulse-dot"></span>
-            SPIDER_XHS · v27.0
+            SPIDER_XHS · v28.0
           </div>
           <h1>把小红书运营，<br><span class="accent">做成一条流水线</span></h1>
           <p class="hero-lead">
@@ -545,6 +553,15 @@
 
           <article class="feature-card feature-card-hot" data-reveal>
             <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 11-3.4 0"/></svg>
+            </div>
+            <h3>告警不再刷屏</h3>
+            <p>Cookie 失效那晚，同一个「监控失败」重复了 4,917 次、通知表涨到近 3 万行——现在同类告警 12 小时只提醒一次，新笔记、新线索这些成果通知照常每次送达；过期通知自动清理（已读 7 天 / 未读 30 天 / 上限 5,000 条），列表永远轻快。</p>
+            <ul class="tags"><li>12h 去重</li><li>成果照常送达</li><li>自动清理</li><li>通知体检</li></ul>
+          </article>
+
+          <article class="feature-card feature-card-hot" data-reveal>
+            <div class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
             </div>
             <h3>灾后怎么恢复</h3>
@@ -748,7 +765,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">CHANGELOG</div>
-          <h2>从 v7 到 v27，二十一组能力逐步补齐</h2>
+          <h2>从 v7 到 v28，二十二组能力逐步补齐</h2>
           <p>每一组能力都对应真实的运营问题，口径沉淀在项目文档中，并有回归测试守着边界。</p>
         </div>
 
@@ -853,10 +870,15 @@
             <h3>投产计划器 + 一键回归</h3>
             <p>按投产比反推产能、预算分配与下周排期并接进发布队列（只建待发布任务）· 一键全量回归（迁移往返 + 一致性 + 冒烟）</p>
           </article>
-          <article class="version-card version-card-hot" data-reveal>
+          <article class="version-card" data-reveal>
             <span class="version">v27.0</span>
             <h3>备份恢复中心 + 容量预警</h3>
             <p>快照恢复前三道预检、容器内一键恢复（自动热备份 + 补跑迁移）· Cookie / Key / 空间 JSON 保险单 · 排期超账号频次上限提前 7 天预警</p>
+          </article>
+          <article class="version-card version-card-hot" data-reveal>
+            <span class="version">v28.0</span>
+            <h3>通知治理与数据保鲜</h3>
+            <p>告警 12 小时去重（修复单标题 4,917 次重复、通知表 29,509 行的失控增长）· 已读 7 天 / 未读 30 天 / 5,000 条硬上限 · 通知体检 API</p>
           </article>
         </div>
       </div>
@@ -1273,6 +1295,15 @@
             </summary>
             <div class="faq-a">
               <p>v26.0 起有投产计划器：按每个空间**已实现**的每篇线索反推下周期需要发多少篇、预算怎么分配（按已实现营收占比，不是营收预测）、具体排在哪些时段（遵守账号每小时 / 每日发布上限），并可一键排入发布队列——只生成待发布任务，不会自动发布，每条还会先过发布前体检。另外每个版本都有可重复的一键回归（迁移往返 + 数据一致性 + 关键路径冒烟），CI 里同样执行。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>告警太多看不过来怎么办？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>v28.0 起告警通知自动去重：同一类失败告警（比如账号 Cookie 失效导致的监控失败）12 小时内只提醒一次，不会每 5 分钟刷一遍屏幕；而「发现 N 篇新笔记」这类成果通知每次都真实送达。过期通知自动清理（已读 7 天、未读 30 天、总量上限 5,000 条），通知列表始终保持轻快，还有体检接口能看到总量、未读与重复告警的统计。</p>
             </div>
           </details>
           <details class="faq-item">

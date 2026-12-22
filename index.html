@@ -217,6 +217,14 @@
           "@type": "Answer",
           "text": "v26.0 起有投产计划器：按每个空间**已实现**的每篇线索反推下周期需要发多少篇、预算怎么分配（按已实现营收占比，不是营收预测）、具体排在哪些时段（遵守账号每小时 / 每日发布上限），并可一键排入发布队列——只生成待发布任务，不会自动发布，每条还会先过发布前体检。另外每个版本都有可重复的一键回归（迁移往返 + 数据一致性 + 关键路径冒烟），CI 里同样执行。"
         }
+      },
+      {
+        "@type": "Question",
+        "name": "数据库要是坏了怎么办？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "v27.0 起有备份恢复中心：每天 03:30 自动备份（宿主机 crontab 04:00 兜底），每份快照恢复前先做三道预检——完整性、关键表、迁移版本，给出「可恢复 / 不可恢复」结论；一键恢复在容器内原子执行，自动先做恢复前热备份并补跑迁移，不需要手敲命令。账号 Cookie、API Key、空间配置这些采集不回来的数据，还能导出成 JSON 保险单单独保管。排期里如果塞了超过账号发布频次上限的任务，提前 7 天就会看到预警，不用等发布失败才发现。"
+        }
       }
     ]
   }
@@ -260,7 +268,7 @@
         <div class="hero-copy">
           <div class="eyebrow eyebrow-light">
             <span class="pulse-dot"></span>
-            SPIDER_XHS · v26.0
+            SPIDER_XHS · v27.0
           </div>
           <h1>把小红书运营，<br><span class="accent">做成一条流水线</span></h1>
           <p class="hero-lead">
@@ -534,6 +542,15 @@
             <p>把经营结论接成排期：按每个空间**已实现**的每篇线索反推需要发多少篇、预算怎么分、具体排在哪些时段（遵守账号发布频次上限），一键排入发布队列——只生成待发布任务，绝不自动发布。</p>
             <ul class="tags"><li>产能反推</li><li>预算分配</li><li>时段排期</li><li>一键入队</li></ul>
           </article>
+
+          <article class="feature-card feature-card-hot" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>灾后怎么恢复</h3>
+            <p>三次数据库事故后，恢复不再是手敲命令：每份备份恢复前三道预检（完整性 / 关键表 / 迁移版本），一键在容器内原子恢复并自动补跑迁移；Cookie、API Key、空间配置这些采集不回来的数据，可导出成 JSON 保险单另行保管。</p>
+            <ul class="tags"><li>快照预检</li><li>一键恢复</li><li>恢复包</li><li>超限预警</li></ul>
+          </article>
         </div>
       </div>
     </section>
@@ -700,6 +717,12 @@
             </button>
             <figcaption><strong>下周排什么 <em class="shot-tag">v26.0</em></strong><span>产能反推 · 预算分配 · 时段排期 · 一键入队</span></figcaption>
           </figure>
+          <figure class="shot shot-new" data-reveal>
+            <button type="button" class="shot-btn" data-full="assets/images/maintenance.png" data-caption="备份恢复中心：快照预检 + 一键恢复 + 排期容量预警">
+              <img loading="lazy" src="assets/images/maintenance.png" alt="备份恢复中心界面" width="1600" height="1000">
+            </button>
+            <figcaption><strong>灾后怎么恢复 <em class="shot-tag">v27.0</em></strong><span>快照预检 · 一键恢复 · 恢复包 · 超限预警</span></figcaption>
+          </figure>
         </div>
 
         <div class="mobile-promo" data-reveal>
@@ -725,7 +748,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">CHANGELOG</div>
-          <h2>从 v7 到 v26，二十组能力逐步补齐</h2>
+          <h2>从 v7 到 v27，二十一组能力逐步补齐</h2>
           <p>每一组能力都对应真实的运营问题，口径沉淀在项目文档中，并有回归测试守着边界。</p>
         </div>
 
@@ -825,10 +848,15 @@
             <h3>空间经营看板</h3>
             <p>每个品牌的产能 / 效果 / 效率 / 结构对比、排名与可执行结论 · 决策结论按当前空间重算</p>
           </article>
-          <article class="version-card version-card-hot" data-reveal>
+          <article class="version-card" data-reveal>
             <span class="version">v26.0</span>
             <h3>投产计划器 + 一键回归</h3>
             <p>按投产比反推产能、预算分配与下周排期并接进发布队列（只建待发布任务）· 一键全量回归（迁移往返 + 一致性 + 冒烟）</p>
+          </article>
+          <article class="version-card version-card-hot" data-reveal>
+            <span class="version">v27.0</span>
+            <h3>备份恢复中心 + 容量预警</h3>
+            <p>快照恢复前三道预检、容器内一键恢复（自动热备份 + 补跑迁移）· Cookie / Key / 空间 JSON 保险单 · 排期超账号频次上限提前 7 天预警</p>
           </article>
         </div>
       </div>
@@ -1245,6 +1273,15 @@
             </summary>
             <div class="faq-a">
               <p>v26.0 起有投产计划器：按每个空间**已实现**的每篇线索反推下周期需要发多少篇、预算怎么分配（按已实现营收占比，不是营收预测）、具体排在哪些时段（遵守账号每小时 / 每日发布上限），并可一键排入发布队列——只生成待发布任务，不会自动发布，每条还会先过发布前体检。另外每个版本都有可重复的一键回归（迁移往返 + 数据一致性 + 关键路径冒烟），CI 里同样执行。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>数据库要是坏了怎么办？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>v27.0 起有备份恢复中心：每天 03:30 自动备份（宿主机 crontab 04:00 兜底），每份快照恢复前先做三道预检——完整性、关键表、迁移版本，给出「可恢复 / 不可恢复」结论；一键恢复在容器内原子执行，自动先做恢复前热备份并补跑迁移，不需要手敲命令。账号 Cookie、API Key、空间配置这些采集不回来的数据，还能导出成 JSON 保险单单独保管。排期里如果塞了超过账号发布频次上限的任务，提前 7 天就会看到预警，不用等发布失败才发现。</p>
             </div>
           </details>
         </div>

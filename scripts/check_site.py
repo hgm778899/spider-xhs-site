@@ -47,6 +47,7 @@ REQUIRED_ASSETS = [
     "assets/images/api-keys-space.png",
     "assets/images/space-insights.png",
     "assets/images/planner.png",
+    "assets/images/maintenance.png",
     "assets/images/demo-poster.webp",
     "assets/videos/demo.mp4",
 ]
